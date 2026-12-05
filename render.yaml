@@ -15,16 +15,8 @@ services:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: pms-db
-          property: connectionString
+        sync: false
       - key: CORS_ALLOWED_ORIGINS
         value: "https://pms-six-theta.vercel.app,http://localhost:3000,http://localhost:8081"
       - key: SEED_DEV_DATA
-        value: "true"
-
-databases:
-  - name: pms-db
-    databaseName: pms
-    user: pms
-    plan: free
+        sync: false

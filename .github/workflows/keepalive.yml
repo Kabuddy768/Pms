@@ -1,0 +1,18 @@
+name: Keepalive Health Ping
+
+on:
+  schedule:
+    # Ping once daily at 09:00 UTC (12:00 EAT) so Supabase free tier never hits 7-day inactivity pause
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping PMS backend health endpoint (Render + Supabase DB)
+        run: |
+          echo "Pinging https://pms-backend-22wb.onrender.com/api/v1/health/ ..."
+          curl --fail --silent --show-error --retry 3 --retry-delay 15 --max-time 90 \
+            https://pms-backend-22wb.onrender.com/api/v1/health/
+          echo ""
