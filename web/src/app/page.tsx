@@ -391,7 +391,7 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-3">
             <span
-              className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono rounded border ${
+              className={`hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono rounded border ${
                 apiState === "online"
                   ? "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]"
                   : apiState === "waking"
@@ -409,10 +409,10 @@ export default function LandingPage() {
                 }`}
               />
               {apiState === "online"
-                ? "API ONLINE"
+                ? "API ONLINE · DB OK"
                 : apiState === "waking"
-                ? "WAKING API..."
-                : "API OFFLINE"}
+                ? "WAKING API SERVER..."
+                : "API UNREACHABLE"}
             </span>
 
             {hasSession ? (
@@ -479,7 +479,9 @@ export default function LandingPage() {
                   disabled={launchingDemo}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0F5338] hover:bg-[#0B3F2A] text-white text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  <span>{launchingDemo ? "Launching Workspace..." : "Launch Live Demo"}</span>
+                  <span>
+                    {launchingDemo ? "Launching Demo Workspace..." : "Launch Demo Workspace"}
+                  </span>
                   <span aria-hidden="true">&rarr;</span>
                 </button>
 
